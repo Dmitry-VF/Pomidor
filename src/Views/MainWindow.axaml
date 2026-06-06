@@ -1,0 +1,38 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:Pomidor.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
+        x:Class="Pomidor.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Pomidor"
+        Width="900" Height="600"
+        MinWidth="700" MinHeight="400">
+
+    <Grid ColumnDefinitions="160,*">
+
+        <!-- Sidebar -->
+        <Border Grid.Column="0" Background="{DynamicResource SystemControlBackgroundChromeMediumBrush}">
+            <StackPanel Margin="8" Spacing="4">
+                <TextBlock Text="🍅 Pomidor" FontSize="18" FontWeight="Bold"
+                           Margin="8,16,8,24" />
+                <Button Content="🍅  Timer" Command="{Binding GoToTimer}"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" />
+                <Button Content="📋  Queues" Command="{Binding GoToQueues}"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" />
+                <Button Content="📜  History" Command="{Binding GoToHistory}"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" />
+                <Button Content="⚙  Settings" Command="{Binding GoToSettings}"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Left" />
+            </StackPanel>
+        </Border>
+
+        <!-- Content area -->
+        <ContentControl Grid.Column="1"
+                        Content="{Binding Navigation.CurrentPage}" />
+
+    </Grid>
+
+</Window>

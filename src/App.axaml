@@ -1,0 +1,27 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Pomidor.ViewModels.Pages"
+             xmlns:views="using:Pomidor.Views.Pages"
+             x:Class="Pomidor.App"
+             RequestedThemeVariant="Default">
+
+    <Application.Styles>
+        <FluentTheme />
+    </Application.Styles>
+
+    <Application.DataTemplates>
+        <DataTemplate DataType="vm:TimerPageViewModel">
+            <views:TimerPageView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:QueuesPageViewModel">
+            <views:QueuesPageView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:HistoryPageViewModel">
+            <views:HistoryPageView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:SettingsPageViewModel">
+            <views:SettingsPageView />
+        </DataTemplate>
+    </Application.DataTemplates>
+
+</Application>
