@@ -26,4 +26,10 @@ public class DatabaseService
     }
 
     public SQLiteAsyncConnection Connection => _db;
+
+    public string? GetSettingSync(string key)
+    {
+        using var sync = new SQLiteConnection(_path);
+        return sync.Find<Setting>(key)?.Value;
+    }
 }
